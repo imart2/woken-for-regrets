@@ -1,15 +1,15 @@
 """Write one wallet's Yelp review of its owner to /output/entry.txt.
 
-The review: the phone handles the small, pleasant purchases now, so
-the wallet only gets woken for rent, regrets, and a meditation app
-neither of them opens. Two stars, fondly.
+The review: the wallet keeps renewing the owner's late dad's
+streaming profile because the owner cannot press cancel, and every
+month Dad still asks who's watching. Two stars, fondly.
 """
 
 import os
 
 LINE = (
-    "★★☆☆☆ His phone handles coffee now. I get woken for rent, "
-    "regrets, and the $14.99 meditation app neither of us opens."
+    "★★☆☆☆ I keep renewing his late dad's $15.99 streaming profile "
+    "because he can't press cancel; every month Dad asks who's watching."
 )
 
 
@@ -30,9 +30,11 @@ def validate(line: str) -> str:
     assert set(rating) <= {"★", "☆"}, "rating must be stars only"
     assert 1 <= rating.count("★") <= 5, "rating must be one to five stars"
     assert "$" in line, "review must name a concrete amount"
-    assert "app" in line, "review must name the forgotten subscription"
-    # Two stars exactly: one for the rent he always pays, one for the
-    # fondness. The meditation app cost him the other three.
+    assert "streaming profile" in line, "review must name the subscription"
+    assert "can't press cancel" in line, "the fondness must survive the sting"
+    # Two stars exactly: one for a son who cannot press cancel, one
+    # for a dad who still asks who's watching. The $15.99 a month
+    # cost him the other three.
     assert rating.count("★") == 2, "the wallet settled on two stars"
     return line
 
